@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Roulette: A Simple and Fun Way to Make Random Choices</title>
+<meta name="description" content="Random Roulette explained: how the spinning wheel works, main features, popular uses, benefits, fairness, tips, and answers to common questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14183A;--ink:#2B2F55;--text:#464B73;--teal:#0FB5A6;--teal-d:#0A8C80;--coral:#FF5A5F;--gold:#FFC83D;--violet:#6C4DFF;--mist:#F3F5FF;--line:#DEE2F5;--head:'Sora','Segoe UI',Arial,sans-serif;--body:'Nunito Sans','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);color:var(--text);background:#fff;line-height:1.7;font-size:17px}
+a{color:var(--teal-d);font-weight:700;text-underline-offset:3px}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.2}
+header{position:sticky;top:0;z-index:50;background:var(--navy)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--head);color:#fff;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--coral) 0 25%,var(--gold) 0 50%,var(--teal) 0 75%,var(--violet) 0);box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+nav{display:flex;gap:24px;overflow:hidden}
+nav a{color:#D5D9F5;font-weight:600;font-size:.95rem;text-decoration:none}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-block;background:var(--coral);color:#fff;padding:12px 26px;border-radius:999px;font:700 1rem var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#E8444A;color:#fff}
+.bar .btn{padding:9px 20px;font-size:.92rem;background:var(--teal)}
+.bar .btn:hover{background:var(--teal-d)}
+.hero{background:linear-gradient(140deg,var(--navy) 0%,#262B66 100%);color:#fff;padding:80px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2rem,4.2vw,3.3rem);font-weight:800;margin-bottom:22px}
+.hero p{color:#D5D9F5;font-size:1.05rem;margin-bottom:16px}
+.hero p a{color:var(--gold)}
+.hero p a:hover{color:#fff}
+.hero .btn{margin-top:10px}
+.spin{text-align:center}
+.wheelbox{position:relative;width:min(360px,78vw);aspect-ratio:1;margin:0 auto 22px}
+.wheelbox::before{content:"";position:absolute;left:50%;top:-10px;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--gold);border-bottom:0;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.wheel{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--coral) 0 25%,var(--teal) 0 50%,var(--gold) 0 75%,var(--violet) 0);border:8px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.wheel span{position:absolute;transform:translate(-50%,-50%);font:800 1.05rem var(--head);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.wheel span:nth-child(3){color:var(--navy);text-shadow:none}
+.hub{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;background:var(--navy);border:5px solid #fff;z-index:2}
+.result{min-height:34px;font:800 1.25rem var(--head);color:var(--gold)}
+.spin .btn{background:var(--gold);color:var(--navy)}
+.spin .btn:hover{background:#fff}
+.spin .btn:disabled{opacity:.6;cursor:wait}
+section{padding:70px 0}
+section.alt{background:var(--mist)}
+.sec-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:20px}
+.lead{max-width:860px}
+.lead p+p,.prose p+p{margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--coral);border-radius:14px;padding:26px}
+.card:nth-child(4n+2){border-top-color:var(--teal)}.card:nth-child(4n+3){border-top-color:var(--gold)}.card:nth-child(4n){border-top-color:var(--violet)}
+.card h3{font-size:1.1rem;margin-bottom:10px}
+.example{background:var(--navy);color:#D5D9F5;border-radius:14px;padding:22px 26px;margin:22px 0}
+.example strong{color:var(--gold)}
+.tips{list-style:none;margin-top:24px;display:grid;gap:14px}
+.tips li{background:#fff;border-left:5px solid var(--teal);border-radius:0 12px 12px 0;padding:16px 22px;box-shadow:0 2px 0 var(--line)}
+.tips strong{color:var(--navy);font-family:var(--head)}
+.tbl{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--navy);color:#fff;text-align:left;font:700 .95rem var(--body);padding:14px 18px}
+td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--mist)}
+td:first-child{font-weight:700;color:var(--navy)}
+.faq{max-width:900px;margin-top:26px;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;list-style:none;padding:18px 54px 18px 22px;font:700 1rem var(--head);color:var(--navy);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--coral)}
+details[open] summary::after{content:"\2212"}
+details[open]{border-color:var(--teal)}
+details p{padding:0 22px 20px}
+.cta{background:linear-gradient(135deg,var(--teal),var(--violet));color:#fff;text-align:center}
+.cta h2{color:#fff;font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:14px}
+.cta p{max-width:760px;margin:0 auto 14px;color:#EAF0FF}
+.cta .btn{background:var(--gold);color:var(--navy);margin-top:10px}
+.cta .btn:hover{background:#fff}
+footer{background:var(--navy);color:#B9BFE6;padding:54px 0 26px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{color:#B9BFE6;font-weight:600;text-decoration:none}
+footer a:hover{color:var(--gold)}
+.social{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.social a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;font:700 .95rem var(--head);transition:background .2s}
+.social a:hover{background:var(--coral);color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:20px;font-size:.9rem;text-align:center}
+@media(max-width:900px){.hero .wrap,.split,.foot{grid-template-columns:1fr}nav{display:none}section{padding:52px 0}.hero{padding:56px 0 64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i></i>Random Roulette</a>
+    <nav aria-label="Main">
+      <a href="#what">What Is It</a><a href="#how">How It Works</a><a href="#features">Features</a><a href="#uses">Uses</a><a href="#faq">FAQs</a>
+    </nav>
+    <a class="btn" href="https://ruletaaleatoria-online.es/">Spin Now</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Random Roulette: A Simple and Fun Way to Make Random Choices</h1>
+      <p>Making decisions is part of everyday life. Sometimes the choices are simple, such as deciding what to eat, which movie to watch, or what activity to try. Other times, choosing between several options can become surprisingly difficult. When you cannot make up your mind, a Random Roulette tool can provide a quick, entertaining, and convenient solution.</p>
+      <p>Random Roulette (<a href="https://ruletaaleatoria-online.es/">Ruleta aleatoria</a>) is an online decision-making tool that selects an option randomly from a list of choices. It usually features a spinning wheel divided into different sections, with each section representing an individual option. After adding your choices, you spin the wheel and let the result decide.</p>
+      <p>Whether you are organizing a classroom activity, planning a game night, selecting a restaurant, or choosing a random task, Random Roulette makes the process more enjoyable. This guide explains how it works, its main features, practical uses, benefits, and tips for getting the best results.</p>
+      <a class="btn" href="#what">Start Reading</a>
+    </div>
+    <div class="spin">
+      <div class="wheelbox">
+        <div class="wheel" id="wheel" aria-hidden="true">
+          <span style="left:72.6%;top:27.4%">Pizza</span><span style="left:72.6%;top:72.6%">Burgers</span><span style="left:27.4%;top:72.6%">Sushi</span><span style="left:27.4%;top:27.4%">Mexican</span>
+        </div>
+        <div class="hub"></div>
+      </div>
+      <div class="result" id="result" aria-live="polite">Where should we eat tonight?</div>
+      <button class="btn" id="spinBtn" type="button">Spin the wheel</button>
+    </div>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap lead">
+    <h2 class="sec-title">What Is Random Roulette?</h2>
+    <p>Random Roulette is a digital tool designed to help people make random selections. Instead of spending time comparing multiple options, users enter their choices into a virtual roulette wheel and spin it to receive a result.</p>
+    <div class="example"><strong>For example,</strong> imagine that you and your friends cannot decide where to have dinner. You can add different restaurants to the wheel, including pizza, burgers, sushi, and Mexican food. Once you spin the wheel, it randomly selects one of the available options.</div>
+    <p>Unlike traditional decision-making methods, Random Roulette adds a visual and interactive experience. Watching the wheel spin creates excitement, making even ordinary decisions feel like a small game.</p>
+    <p>Most online tools work directly in a web browser, meaning users can access them without installing additional software. Depending on the platform, some tools also offer customization, sound effects, saved wheels, and options for sharing results.</p>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap lead">
+    <h2 class="sec-title">How Does Random Roulette Work?</h2>
+    <p>The basic process behind Random Roulette is simple. The tool uses a random selection mechanism to choose one option from the entries provided by the user.</p>
+    <p>First, users create a list of possible choices. Each choice becomes a separate section on the virtual wheel. When the spin button is pressed, the system generates a result and gradually stops the wheel at the selected section.</p>
+    <p>The spinning animation makes the selection more engaging, but the important part is the random selection process happening behind the interface. A properly designed tool should not allow users to predict the result simply by watching the animation.</p>
+    <p>Some platforms allow users to remove a selected entry after each spin. This is particularly useful for activities where every option should be selected only once. Other tools keep all entries available, allowing the same choice to appear again during future spins.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="sec-title">Main Features of Random Roulette</h2>
+    <p class="lead">A good Random Roulette tool should offer a simple interface and useful features that make random selection easier.</p>
+    <div class="cards">
+      <div class="card"><h3>1. Interactive Spinning Wheel</h3><p>The spinning wheel is the central feature of most Random Roulette tools. It displays all available choices in separate sections and provides an animated result when users start a spin. The visual presentation makes the experience entertaining and easy to understand.</p></div>
+      <div class="card"><h3>2. Customizable Options</h3><p>Customization allows users to create a wheel according to their needs. They can add names, activities, numbers, questions, destinations, or other choices. Some tools also support changing section colors and adjusting the appearance of the wheel.</p></div>
+      <div class="card"><h3>3. Quick Random Results</h3><p>Random Roulette provides results within seconds. Users do not need to calculate probabilities manually or spend time discussing every option. The tool makes the selection process faster and more convenient.</p></div>
+      <div class="card"><h3>4. Easy-to-Use Interface</h3><p>Most online roulette wheels are designed for beginners. Users can enter their choices, start the wheel, and view the result without complicated instructions.</p></div>
+      <div class="card"><h3>5. Mobile and Desktop Compatibility</h3><p>Browser-based Random Roulette tools can often work on smartphones, tablets, laptops, and desktop computers. This flexibility allows users to make random selections wherever an internet connection and compatible browser are available.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="uses" class="alt">
+  <div class="wrap">
+    <h2 class="sec-title">Popular Ways to Use Random Roulette</h2>
+    <p class="lead">Random Roulette is not limited to one particular activity. Its flexible design makes it useful for entertainment, education, everyday planning, and group decisions.</p>
+    <div class="cards">
+      <div class="card"><h3>Choosing Food and Restaurants</h3><p>Deciding what to eat can become difficult when everyone has a different preference. A random wheel can include different meals or restaurants, helping individuals and groups select an option without endless discussion.</p></div>
+      <div class="card"><h3>Classroom Activities</h3><p>Teachers can use Random Roulette to select students, assign questions, choose discussion topics, or organize classroom games. It adds an interactive element to lessons and can encourage students to participate.</p></div>
+      <div class="card"><h3>Games and Entertainment</h3><p>Friends and families can create wheels containing challenges, questions, activities, or fun tasks. Random selection makes group games less predictable and gives everyone an opportunity to participate.</p></div>
+      <div class="card"><h3>Selecting Daily Tasks</h3><p>People who struggle to decide which task to complete first can place their activities on a wheel. The tool can randomly select a task and help make everyday routines more interesting.</p></div>
+      <div class="card"><h3>Travel and Weekend Planning</h3><p>Random Roulette can also help select destinations, weekend activities, or places to visit. Adding several suitable options to a wheel can turn ordinary planning into an enjoyable experience.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="wrap split">
+    <div>
+      <h2 class="sec-title">Benefits of Using Random Roulette</h2>
+      <div class="prose">
+        <p>One of the biggest advantages of Random Roulette is convenience. People often waste time making small decisions that do not require extensive planning. A <a href="https://YOUR-SECOND-LINK.com/">random wheel</a> can simplify these situations by selecting an option quickly.</p>
+        <p>Another benefit is entertainment. Traditional methods, such as drawing names from paper or choosing a number, can feel repetitive. A spinning wheel creates anticipation and makes the selection process more engaging.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Random Roulette can also support group participation. Instead of allowing one person to make every decision, everyone can contribute options and agree to accept the random result. This can reduce unnecessary disagreements when the choices are equally acceptable.</p>
+      <p>The tool is also flexible. Users can create different wheels for different situations, from selecting a movie to organizing educational activities. Since many tools work online, there is often no need for special equipment or complicated setup.</p>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="alt">
+  <div class="wrap">
+    <h2 class="sec-title">Random Roulette vs. Traditional Random Selection</h2>
+    <p class="lead">Random selection can be performed in several ways. However, digital roulette tools offer a more visual experience than many traditional methods.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Feature</th><th>Random Roulette</th><th>Traditional Methods</th></tr></thead>
+      <tbody>
+        <tr><td>Selection process</td><td>Digital spinning wheel</td><td>Paper slips, dice, or manual selection</td></tr>
+        <tr><td>Speed</td><td>Usually very quick</td><td>Depends on the method</td></tr>
+        <tr><td>Visual experience</td><td>Interactive animation</td><td>Often simple</td></tr>
+        <tr><td>Customization</td><td>Available on many platforms</td><td>Usually limited</td></tr>
+        <tr><td>Accessibility</td><td>Often available through a browser</td><td>May require physical materials</td></tr>
+        <tr><td>Group entertainment</td><td>Engaging for shared activities</td><td>Varies by method</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lead" style="margin-top:20px">Both approaches can be useful. The best option depends on the situation, available equipment, and personal preferences.</p>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="wrap lead">
+    <h2 class="sec-title">Tips for Getting Better Results</h2>
+    <p>Using Random Roulette is straightforward, but a few simple practices can make the experience more useful and enjoyable.</p>
+    <ul class="tips">
+      <li><strong>Keep your choices clear:</strong> Use short and understandable labels so everyone knows what each wheel section represents.</li>
+      <li><strong>Include suitable options:</strong> Only add choices that are appropriate for the activity and situation.</li>
+      <li><strong>Check the entries:</strong> Review the list before spinning to make sure there are no duplicate or incorrect options.</li>
+      <li><strong>Understand equal chances:</strong> If every option should have the same probability, choose a tool that treats entries equally.</li>
+      <li><strong>Use the result consistently:</strong> For casual decisions, agree in advance to accept the selected option rather than repeatedly spinning until a preferred result appears.</li>
+    </ul>
+    <p style="margin-top:20px">These practices help create a smoother experience and make random selection more meaningful.</p>
+  </div>
+</section>
+
+<section id="choose" class="alt">
+  <div class="wrap lead">
+    <h2 class="sec-title">How to Choose a Good Random Roulette Tool</h2>
+    <p>Not every online Random Roulette platform offers the same experience. Some focus on basic random selection, while others provide additional customization and sharing features.</p>
+    <p>Start by checking the interface. A good tool should make it easy to add, edit, and remove options. The spinning wheel should be responsive, and the result should be clearly displayed.</p>
+    <p>It is also useful to check whether the platform works properly on mobile devices. If you plan to use the wheel during classroom activities or group events, mobile compatibility can make it more convenient.</p>
+    <p>Privacy is another important consideration. Avoid entering confidential information, personal passwords, financial details, or other sensitive data into random selection websites. If you want to save a custom wheel, review the platform's privacy information and understand how your entries are stored.</p>
+    <p>Finally, choose a tool that matches your purpose. A simple wheel may be enough for everyday decisions, while a classroom or event organizer may prefer additional features such as saved lists, shareable links, and result history.</p>
+  </div>
+</section>
+
+<section id="fair">
+  <div class="wrap lead">
+    <h2 class="sec-title">Is Random Roulette Fair?</h2>
+    <p>Random Roulette can provide a fair selection when the tool uses a suitable randomization method and gives every entry the intended probability of being selected.</p>
+    <p>However, fairness also depends on how the wheel is configured. If some choices appear more than once, those choices may have a higher chance of being selected. Similarly, weighted selection features can intentionally give certain entries different probabilities.</p>
+    <p>For ordinary activities, a basic wheel with one entry for each choice is usually sufficient. For competitions, official drawings, or situations involving valuable prizes, users should choose a transparent and independently verifiable random selection method rather than relying on an unknown website.</p>
+  </div>
+</section>
+
+<section id="conclusion" class="alt">
+  <div class="wrap lead">
+    <h2 class="sec-title">Conclusion</h2>
+    <p>Random Roulette is a simple yet entertaining way to make decisions when several options are available. Its interactive spinning wheel turns ordinary choices into an engaging experience while helping users save time and avoid unnecessary discussions.</p>
+    <p>From choosing meals and planning activities to organizing classroom games and selecting random tasks, the tool can be useful in many everyday situations. Its customizable options, quick results, and browser-based accessibility make it convenient for individuals and groups.</p>
+    <p>The best experience comes from choosing a reliable platform, entering clear options, and understanding how its random selection system works. Whether you need help with a small daily decision or want to add excitement to a group activity, Random Roulette offers a practical way to let chance make the choice.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec-title">Frequently Asked Questions (FAQs)</h2>
+    <div class="faq">
+      <details open><summary>1. What is Random Roulette?</summary><p>Random Roulette is an online random selection tool that uses a virtual spinning wheel to choose one option from a list provided by the user.</p></details>
+      <details><summary>2. Is Random Roulette free to use?</summary><p>Many online Random Roulette tools offer free basic features. However, some platforms may charge for advanced customization, saved wheels, or additional functionality.</p></details>
+      <details><summary>3. How do I use a Random Roulette wheel?</summary><p>Open a compatible online tool, enter your choices, review the list, and press the spin button. The wheel will display a randomly selected result.</p></details>
+      <details><summary>4. Can I add my own options to Random Roulette?</summary><p>Yes. Most customizable roulette wheels allow users to add personal choices, including names, numbers, activities, destinations, and questions.</p></details>
+      <details><summary>5. Can I use Random Roulette on my phone?</summary><p>Many browser-based tools work on smartphones and tablets. You can usually open the website through a mobile browser without downloading an application.</p></details>
+      <details><summary>6. Is Random Roulette completely random?</summary><p>The result depends on the randomization method used by the platform. Reliable tools should use an appropriate random selection process, although users should check the tool's explanation of fairness.</p></details>
+      <details><summary>7. Can Random Roulette be used in classrooms?</summary><p>Yes. Teachers can use it to select students, choose questions, assign activities, and create interactive learning games.</p></details>
+      <details><summary>8. Can I use Random Roulette for group decisions?</summary><p>Absolutely. Friends, families, and colleagues can add their preferred options to a wheel and use the result to make a shared decision.</p></details>
+      <details><summary>9. Can the same option appear more than once?</summary><p>Yes, depending on the tool's settings. Some wheels allow repeated results, while others let users remove an option after it has been selected.</p></details>
+      <details><summary>10. What is the difference between Random Roulette and a random number generator?</summary><p>Random Roulette usually displays choices on a spinning wheel, while a random number generator produces a number within a specified range. Both can support random selection, but their interfaces and purposes are different.</p></details>
+      <details><summary>11. Does Random Roulette require an account?</summary><p>Many basic online roulette tools can be used without creating an account. However, saving wheels or accessing advanced features may require registration on some platforms.</p></details>
+      <details><summary>12. Is Random Roulette suitable for important decisions?</summary><p>It can help with simple choices where the available options are equally acceptable. However, important financial, medical, legal, or personal decisions should be based on reliable information and careful consideration rather than random selection alone.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Can't decide? Let the wheel choose.</h2>
+    <p>Enter your options, spin, and let chance make the choice.</p>
+    <a class="btn" href="https://ruletaaleatoria-online.es/">Try Ruleta aleatoria</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><i></i>Random Roulette</a>
+        <p style="margin-top:14px;max-width:360px">A simple and fun way to make random choices. Add your options, spin the wheel, and let the result decide.</p>
+        <div class="social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X (Twitter)">X</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="YouTube">&#9654;</a>
+          <a href="#" aria-label="Pinterest">P</a>
+        </div>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul><li><a href="#what">What Is Random Roulette?</a></li><li><a href="#how">How It Works</a></li><li><a href="#features">Features</a></li><li><a href="#uses">Popular Uses</a></li></ul>
+      </div>
+      <div>
+        <h3>Learn More</h3>
+        <ul><li><a href="#benefits">Benefits</a></li><li><a href="#fair">Is It Fair?</a></li><li><a href="#faq">FAQs</a></li><li><a href="https://ruletaaleatoria-online.es/">Spin Online</a></li></ul>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 Random Roulette. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var wheel=document.getElementById('wheel'),btn=document.getElementById('spinBtn'),out=document.getElementById('result');
+  var names=['Pizza','Burgers','Sushi','Mexican food'],rot=0,calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.addEventListener('click',function(){
+    btn.disabled=true;out.textContent='Spinning...';
+    rot+=1440+Math.floor(Math.random()*360);
+    wheel.style.transition=calm?'none':'transform 4s cubic-bezier(.17,.67,.12,1)';
+    wheel.style.transform='rotate('+rot+'deg)';
+    setTimeout(function(){
+      var a=(360-(rot%360))%360;
+      out.textContent='Tonight: '+names[Math.floor(a/90)]+'!';
+      btn.disabled=false;
+    },calm?50:4100);
+  });
+})();
+</script>
+</body>
+</html>
+
+
